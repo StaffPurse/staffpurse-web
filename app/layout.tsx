@@ -37,7 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   --display-tracking-xl: -0.045em;
   --ly-scale: 0.97;
 }`}</style>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
       </head>
       <body>
         {children}

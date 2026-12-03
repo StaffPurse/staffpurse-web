@@ -41,7 +41,7 @@ export default function DocsPage() {
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top">
-            <span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse
+            StaffPurse
           </a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="/staffpurse-web/">Dashboard</a></div>
@@ -152,7 +152,7 @@ export default function DocsPage() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <a className="nav__logo" href="#top"><span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse</a>
+                <a className="nav__logo" href="#top">StaffPurse</a>
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
               <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="/staffpurse-web/">Dashboard</a></li><li><a href="#architecture">Architecture</a></li></ul></div>

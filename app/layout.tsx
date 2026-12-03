@@ -5,6 +5,10 @@ import TasteSkillScripts from "../components/TasteSkillScripts";
 export const metadata = {
   title: "StaffPurse — Verifiable Spend Management",
   description: "Every corporate expense committed to a daily Merkle tree and anchored on Stellar.",
+  icons: {
+    icon: "/staffpurse-web/favicon.svg",
+    apple: "/staffpurse-web/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -58,7 +58,7 @@ export default function HomePage() {
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top">
-            <span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse
+            StaffPurse
           </a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="#features">Features</a></div>
@@ -259,7 +259,7 @@ export default function HomePage() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <a className="nav__logo" href="#top"><span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse</a>
+                <a className="nav__logo" href="#top">StaffPurse</a>
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
               <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#audit">Audit</a></li></ul></div>

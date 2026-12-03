@@ -9,3 +9,4 @@ tsconfig.tsbuildinfo
 
 # Static export output
 /out/
+.taste-skill/

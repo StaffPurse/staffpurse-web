@@ -9,7 +9,7 @@ export type MerkleProof = MerkleProofStep[];
 
 export interface VerifiableRecord {
   id: string;
-  bmoni_transaction_id: string;
+  transaction_id: string;
   amount_ngn: number | string;
   occurred_at: string;
   merkle_proof: MerkleProof | null;
@@ -64,7 +64,7 @@ export function recordLeafPayload(record: VerifiableRecord): string {
 
   return [
     record.id,
-    record.bmoni_transaction_id,
+    record.transaction_id,
     amount.toFixed(2),
     occurredAt.toISOString(),
   ].join('|');

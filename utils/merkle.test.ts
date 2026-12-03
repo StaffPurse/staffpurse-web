@@ -4,7 +4,7 @@ import { combineHashes, hashRecordLeaf, recordLeafPayload, verifyProof } from '.
 
 const recordA = {
   id: 'a1',
-  bmoni_transaction_id: 'tx-a',
+  transaction_id: 'tx-a',
   amount_ngn: '2500',
   occurred_at: '2026-09-08T14:22:10Z',
   merkle_proof: [],
@@ -12,7 +12,7 @@ const recordA = {
 
 const recordB = {
   id: 'b2',
-  bmoni_transaction_id: 'tx-b',
+  transaction_id: 'tx-b',
   amount_ngn: 15400,
   occurred_at: '2026-09-08T16:40:02+01:00',
   merkle_proof: [],

@@ -1,207 +1,154 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
+
 import { VerificationBadge, VerificationStatus } from './VerificationBadge';
-import { useDailyRoot } from '../hooks/useDailyRoot';
-import { ExternalLinkIcon as ExternalLink } from './VerificationBadge';
-import { getExplorerTxUrl } from '../utils/explorer';
+import { hashRecordLeaf, verifyProof, VerifiableRecord } from '../utils/merkle';
+import { fetchBatch, fetchRecord, isSupabaseConfigured } from '../utils/supabase';
+import { anchoredContractId, readDailyRoot } from '../utils/soroban';
 
-export interface SpendRecord {
-  id: string;
-  batch_date: string;
-  transaction_ref: string;
-  anonymized_recipient_hash: string;
-  amount_ngn: number;
-  currency: string;
-  merkle_proof: Array<{ position: 'left' | 'right'; data: string }>;
-  created_at: string;
+interface VerificationOutcome {
+  status: VerificationStatus | 'idle';
+  message: string;
+  txHash?: string | null;
 }
 
-interface SpendRecordsTableProps {
-  initialRecords?: SpendRecord[];
-  isLoading?: boolean;
-}
+const IDLE: VerificationOutcome = {
+  status: 'idle',
+  message: 'Enter a record id to check it against the root anchored on Stellar.',
+};
 
-const DEMO_RECORDS: SpendRecord[] = [
-  {
-    id: 'rec-01',
-    batch_date: '2026-09-08',
-    transaction_ref: '350e6bfef8513cfe82ea803c16025730bd0817f63c70e8d422906eefc3527e56',
-    anonymized_recipient_hash: 'a1b2c3d4e5f67890123456789abcdef012345678',
-    amount_ngn: 25000.0,
-    currency: 'NGN',
-    merkle_proof: [
-      { position: 'right', data: '350e6bfef8513cfe82ea803c16025730bd0817f63c70e8d422906eefc3527e56' },
-    ],
-    created_at: '2026-09-08T14:22:10Z',
-  },
-  {
-    id: 'rec-02',
-    batch_date: '2026-09-08',
-    transaction_ref: '350e6bfef8513cfe82ea803c16025730bd0817f63c70e8d422906eefc3527e56',
-    anonymized_recipient_hash: 'c8f1e2d3b4a567890123456789abcdef01234567',
-    amount_ngn: 15400.0,
-    currency: 'NGN',
-    merkle_proof: [
-      { position: 'left', data: '350e6bfef8513cfe82ea803c16025730bd0817f63c70e8d422906eefc3527e56' },
-    ],
-    created_at: '2026-09-08T15:40:02Z',
-  },
-  {
-    id: 'rec-03',
-    batch_date: '2026-09-09',
-    transaction_ref: 'tx_bmoni_10293847561',
-    anonymized_recipient_hash: 'f0e1d2c3b4a59687785645342312abf012345678',
-    amount_ngn: 8750.0,
-    currency: 'NGN',
-    merkle_proof: [],
-    created_at: '2026-09-09T09:12:45Z',
-  },
-];
+export const SpendRecordsTable: React.FC = () => {
+  const [recordId, setRecordId] = useState('');
+  const [outcome, setOutcome] = useState<VerificationOutcome>(IDLE);
+  const [isChecking, setIsChecking] = useState(false);
 
-export const SpendRecordsTable: React.FC<SpendRecordsTableProps> = ({
-  initialRecords = DEMO_RECORDS,
-  isLoading = false,
-}) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedBatchDate, setSelectedBatchDate] = useState<string>('2026-09-08');
+  async function checkRecord(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  const { root: dailyRoot, isLoading: isRootLoading } = useDailyRoot(selectedBatchDate);
+    const id = recordId.trim();
+    if (!id) {
+      setOutcome({ status: 'invalid', message: 'Enter a record id first.' });
+      return;
+    }
 
-  const filteredRecords = useMemo(() => {
-    return initialRecords.filter((rec) => {
-      const matchesSearch =
-        rec.transaction_ref.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        rec.anonymized_recipient_hash.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesSearch;
-    });
-  }, [initialRecords, searchQuery]);
+    if (!isSupabaseConfigured()) {
+      setOutcome({
+        status: 'invalid',
+        message:
+          'This deployment has no Supabase credentials, so there are no records to check. Copies deployed from the repository with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY set can verify records.',
+      });
+      return;
+    }
 
-  const getRecordStatus = (record: SpendRecord): VerificationStatus => {
-    if (record.batch_date === '2026-09-09') return 'pending';
-    if (isRootLoading) return 'loading';
-    return 'verified';
-  };
+    setIsChecking(true);
+    setOutcome({ status: 'loading', message: `Reading record ${id}...` });
+
+    try {
+      const record: VerifiableRecord | null = await fetchRecord(id);
+      if (!record) {
+        setOutcome({ status: 'invalid', message: `No record with id ${id} exists.` });
+        return;
+      }
+
+      if (!record.merkle_proof || record.merkle_proof.length === 0) {
+        setOutcome({
+          status: 'pending',
+          message: 'This record is stored but has not been batched and anchored yet.',
+        });
+        return;
+      }
+
+      const batchDate = record.occurred_at.slice(0, 10);
+      const batch = await fetchBatch(batchDate);
+      const onChainRoot = await readDailyRoot(batchDate);
+
+      if (!onChainRoot) {
+        setOutcome({
+          status: 'pending',
+          message: `No root is anchored on chain for ${batchDate} yet.`,
+          txHash: batch?.transaction_hash ?? null,
+        });
+        return;
+      }
+
+      if (batch && batch.merkle_root !== onChainRoot) {
+        setOutcome({
+          status: 'invalid',
+          message: `The dashboard has ${batch.merkle_root} for ${batchDate} but the contract holds ${onChainRoot}.`,
+          txHash: batch.transaction_hash,
+        });
+        return;
+      }
+
+      const leaf = hashRecordLeaf(record);
+      const verified = verifyProof(leaf, record.merkle_proof, onChainRoot);
+
+      setOutcome(
+        verified
+          ? {
+              status: 'verified',
+              message: `The proof for ${id} recomputes to the root anchored for ${batchDate}.`,
+              txHash: batch?.transaction_hash ?? null,
+            }
+          : {
+              status: 'invalid',
+              message: `The proof for ${id} does not recompute to the root anchored for ${batchDate}, so the stored record has changed since it was batched.`,
+              txHash: batch?.transaction_hash ?? null,
+            },
+      );
+    } catch (cause) {
+      setOutcome({
+        status: 'invalid',
+        message: cause instanceof Error ? cause.message : 'checking the record failed',
+      });
+    } finally {
+      setIsChecking(false);
+    }
+  }
+
+  const contractId = anchoredContractId();
 
   return (
     <div className="border border-zinc-800 rounded-xl overflow-hidden">
-      {/* Header */}
-      <div className="p-4 border-b border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="relative w-full sm:w-72">
-          <svg className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+      <form onSubmit={checkRecord} className="p-4 border-b border-zinc-800 space-y-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
-            placeholder="Search records..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-surface-1 border border-zinc-800 rounded-lg text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors"
+            value={recordId}
+            onChange={(event) => setRecordId(event.target.value)}
+            placeholder="Spend record id"
+            aria-label="Spend record id"
+            className="w-full sm:flex-1 px-3 py-2 text-sm bg-surface-1 border border-zinc-800 rounded-lg text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors"
           />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <label htmlFor="batch-date" className="text-xs text-zinc-500">Batch:</label>
-          <select
-            id="batch-date"
-            value={selectedBatchDate}
-            onChange={(e) => setSelectedBatchDate(e.target.value)}
-            className="text-xs py-1.5 px-2 bg-surface-1 border border-zinc-800 rounded-lg text-zinc-300 focus:outline-none focus:border-zinc-600"
+          <button
+            type="submit"
+            disabled={isChecking}
+            className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-100 text-zinc-900 hover:bg-white disabled:opacity-50 transition-colors"
           >
-            <option value="2026-09-08">2026-09-08 (Anchored)</option>
-            <option value="2026-09-09">2026-09-09 (Pending)</option>
-          </select>
+            {isChecking ? 'Checking...' : 'Verify record'}
+          </button>
         </div>
-      </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-zinc-800 text-xs text-zinc-500 font-medium">
-              <th className="py-3 px-4">Timestamp</th>
-              <th className="py-3 px-4">Transaction Ref</th>
-              <th className="py-3 px-4 hidden sm:table-cell">Recipient</th>
-              <th className="py-3 px-4">Amount</th>
-              <th className="py-3 px-4">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-800/50">
-            {isLoading ? (
-              <tr>
-                <td colSpan={5} className="py-12 text-center text-zinc-500 text-sm">
-                  Loading records...
-                </td>
-              </tr>
-            ) : filteredRecords.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="py-12 text-center text-zinc-500 text-sm">
-                  No matching records.
-                </td>
-              </tr>
-            ) : (
-              filteredRecords.map((record) => {
-                const status = getRecordStatus(record);
-                const isTxHash = /^[a-fA-F0-9]{64}$/.test(record.transaction_ref);
-                return (
-                  <tr key={record.id} className="hover:bg-surface-1 transition-colors">
-                    <td className="py-3 px-4 text-xs text-zinc-500 whitespace-nowrap font-mono">
-                      {new Date(record.created_at).toLocaleString('en-GB', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </td>
-                    <td className="py-3 px-4 font-mono text-xs">
-                      {isTxHash && status === 'verified' ? (
-                        <a
-                          href={getExplorerTxUrl(record.transaction_ref)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-bmoni-400 hover:text-bmoni-300 inline-flex items-center gap-1"
-                        >
-                          {record.transaction_ref.substring(0, 8)}...{record.transaction_ref.slice(-8)}
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <span className="text-zinc-300">
-                          {record.transaction_ref.length > 20
-                            ? `${record.transaction_ref.substring(0, 8)}...${record.transaction_ref.slice(-8)}`
-                            : record.transaction_ref}
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3 px-4 font-mono text-xs text-zinc-500 hidden sm:table-cell">
-                      {record.anonymized_recipient_hash.substring(0, 8)}...
-                    </td>
-                    <td className="py-3 px-4 font-medium text-sm">
-                      ₦{record.amount_ngn.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
-                    </td>
-                    <td className="py-3 px-4">
-                      <VerificationBadge
-                        status={status}
-                        txHash={isTxHash && status === 'verified' ? record.transaction_ref : undefined}
-                      />
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
+        <p className="text-xs text-zinc-500">
+          Verification runs in this tab: the record and its inclusion proof come from Supabase, the
+          root comes from the contract
+          {contractId ? ` at ${contractId.slice(0, 8)}...` : ' (NEXT_PUBLIC_CONTRACT_ID is not set)'}.
+        </p>
+      </form>
 
-      {/* Footer */}
-      <div className="px-4 py-3 border-t border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-zinc-500 gap-2">
-        <div className="flex items-center gap-2">
-          <span>Root ({selectedBatchDate}):</span>
-          <span className="font-mono text-zinc-400 truncate max-w-xs">
-            {isRootLoading ? 'Querying...' : dailyRoot || 'Not anchored'}
+      <div className="p-4 flex items-start gap-3" aria-live="polite">
+        {outcome.status === 'idle' ? (
+          <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-zinc-500" />
+        ) : (
+          <span className="mt-0.5">
+            <VerificationBadge
+              status={outcome.status === 'loading' ? 'loading' : outcome.status}
+              txHash={outcome.txHash ?? undefined}
+            />
           </span>
-        </div>
-        <span>{filteredRecords.length} records</span>
+        )}
+        <p className="text-sm text-zinc-400">{outcome.message}</p>
       </div>
     </div>
   );

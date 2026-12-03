@@ -70,16 +70,16 @@ export const SpendRecordsTable: React.FC = () => {
         setOutcome({
           status: 'pending',
           message: `No root is anchored on chain for ${batchDate} yet.`,
-          txHash: batch?.transaction_hash ?? null,
+          txHash: batch?.stellar_transaction_hash ?? null,
         });
         return;
       }
 
-      if (batch && batch.merkle_root !== onChainRoot) {
+      if (batch && batch.root_hash !== onChainRoot) {
         setOutcome({
           status: 'invalid',
-          message: `The dashboard has ${batch.merkle_root} for ${batchDate} but the contract holds ${onChainRoot}.`,
-          txHash: batch.transaction_hash,
+          message: `The dashboard has ${batch.root_hash} for ${batchDate} but the contract holds ${onChainRoot}.`,
+          txHash: batch.stellar_transaction_hash,
         });
         return;
       }
@@ -92,12 +92,12 @@ export const SpendRecordsTable: React.FC = () => {
           ? {
               status: 'verified',
               message: `The proof for ${id} recomputes to the root anchored for ${batchDate}.`,
-              txHash: batch?.transaction_hash ?? null,
+              txHash: batch?.stellar_transaction_hash ?? null,
             }
           : {
               status: 'invalid',
               message: `The proof for ${id} does not recompute to the root anchored for ${batchDate}, so the stored record has changed since it was batched.`,
-              txHash: batch?.transaction_hash ?? null,
+              txHash: batch?.stellar_transaction_hash ?? null,
             },
       );
     } catch (cause) {

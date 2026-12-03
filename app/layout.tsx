@@ -1,6 +1,6 @@
 import React from "react";
-import Script from "next/script";
 import "./globals.css";
+import TasteSkillScripts from "../components/TasteSkillScripts";
 
 export const metadata = {
   title: "StaffPurse — Verifiable Spend Management",
@@ -41,11 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <Script src="/staffpurse-web/assets/backgrounds/backgrounds.js" strategy="afterInteractive" />
-        <Script src="/staffpurse-web/assets/system.js" strategy="afterInteractive" type="module" />
-        <Script src="/staffpurse-web/assets/motion/motion.js" strategy="afterInteractive" type="module" />
-        <Script src="/staffpurse-web/assets/layout/layout.js" strategy="afterInteractive" type="module" />
-        <Script src="/staffpurse-web/assets/diagrams/mount.js" strategy="afterInteractive" type="module" />
+        <TasteSkillScripts />
       </body>
     </html>
   );

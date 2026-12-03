@@ -1,72 +1,46 @@
-import type { Metadata } from 'next';
-import React from 'react';
-import Link from 'next/link';
-import './globals.css';
+import React from "react";
+import "./globals.css";
 
-export const metadata: Metadata = {
-  title: 'StaffPurse — Spend Verification Dashboard',
-  description:
-    'Public audit and cryptographic proof verification portal for StaffPurse corporate spend records anchored on Stellar Soroban.',
-  icons: {
-    icon: '/favicon.svg',
-  },
+export const metadata = {
+  title: "StaffPurse — Verifiable Spend Management",
+  description: "Every corporate expense committed to a daily Merkle tree and anchored on Stellar.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-surface-0 text-zinc-100 flex flex-col font-sans">
-        <header className="sticky top-0 z-50 bg-surface-0/80 backdrop-blur-md border-b border-zinc-800">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-stellar-500 flex items-center justify-center text-white font-bold text-sm">
+    <html lang="en">
+      <body className="bg-neo-black text-neo-white">
+        {/* Header */}
+        <header className="sticky top-0 z-50 bg-neo-black/90 backdrop-blur-md border-b-4 border-neo-yellow">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <a href="/" className="flex items-center gap-2 group">
+              <div className="w-10 h-10 bg-neo-yellow border-3 border-neo-black flex items-center justify-center text-neo-black font-display text-lg shadow-neo-sm group-hover:shadow-neo group-hover:-translate-y-0.5 transition-all">
                 S
               </div>
-              <span className="font-semibold text-sm tracking-tight">StaffPurse</span>
-            </Link>
-
-            <nav className="flex items-center gap-6">
-              <Link href="/docs" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors">
+              <span className="font-display text-xl tracking-tight text-neo-yellow">
+                STAFFPURSE
+              </span>
+            </a>
+            <nav className="flex items-center gap-2">
+              <a
+                href="/docs"
+                className="px-4 py-2 text-sm font-bold uppercase tracking-wider border-2 border-neo-yellow text-neo-yellow hover:bg-neo-yellow hover:text-neo-black transition-colors"
+              >
                 Docs
-              </Link>
+              </a>
               <a
                 href="https://github.com/StaffPurse"
                 target="_blank"
-                rel="noreferrer"
-                className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors hidden sm:inline"
+                rel="noopener noreferrer"
+                className="px-4 py-2 text-sm font-bold uppercase tracking-wider bg-neo-pink text-neo-black border-2 border-neo-black shadow-neo-sm hover:shadow-neo hover:-translate-y-0.5 transition-all"
               >
-                GitHub
+                GitHub ↗
               </a>
-              <span className="flex items-center gap-1.5 text-xs text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Testnet
-              </span>
             </nav>
           </div>
         </header>
 
-        <main className="flex-1">
-          {children}
-        </main>
-
-        <footer className="border-t border-zinc-800">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 rounded bg-stellar-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
-              <span>StaffPurse</span>
-            </div>
-            <div className="flex items-center gap-6">
-              <Link href="/docs" className="hover:text-zinc-300 transition-colors">Docs</Link>
-              <a href="https://stellar.org" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">Stellar</a>
-              <a href="https://github.com/StaffPurse" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">GitHub</a>
-            </div>
-            <span>&copy; {new Date().getFullYear()} StaffPurse</span>
-          </div>
-        </footer>
+        <main>{children}</main>
       </body>
     </html>
   );

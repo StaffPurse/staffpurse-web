@@ -1,87 +1,64 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
+import type { AnchorBatch } from "../utils/supabase";
 
-import { ExternalLinkIcon } from './VerificationBadge';
-import { getExplorerTxUrl } from '../utils/explorer';
-import type { AnchorBatch } from '../utils/supabase';
-
-export interface AuditFeedProps {
+interface AuditFeedProps {
   batches: AnchorBatch[];
-  isLoading: boolean;
-  error: string | null;
 }
 
-function shortHash(hash: string): string {
-  return `${hash.slice(0, 10)}...${hash.slice(-8)}`;
-}
-
-export const AuditFeed: React.FC<AuditFeedProps> = ({ batches, isLoading, error }) => {
-  if (isLoading) {
-    return (
-      <div className="border border-zinc-800 rounded-xl p-6 text-sm text-zinc-500">
-        Reading anchored batches...
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="border border-red-500/20 bg-red-500/5 rounded-xl p-6 text-sm text-red-400">
-        {error}
-      </div>
-    );
-  }
-
-  if (batches.length === 0) {
-    return (
-      <div className="border border-zinc-800 rounded-xl p-6 text-sm text-zinc-500">
-        Nothing is anchored yet. Anchored batches appear here once the daily job has submitted a root
-        for a date with spend records.
-      </div>
-    );
-  }
-
+export const AuditFeed: React.FC<AuditFeedProps> = ({ batches }) => {
   return (
-    <div className="border border-zinc-800 rounded-xl overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-surface-1 text-zinc-500 text-xs uppercase tracking-wide">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-medium">Batch date</th>
-              <th scope="col" className="px-4 py-3 font-medium">Records</th>
-              <th scope="col" className="px-4 py-3 font-medium">Merkle root</th>
-              <th scope="col" className="px-4 py-3 font-medium">Anchor</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-800">
-            {batches.map((batch) => (
-              <tr key={batch.batch_date}>
-                <td className="px-4 py-3 font-mono text-xs text-zinc-300">{batch.batch_date}</td>
-                <td className="px-4 py-3 text-zinc-400">{batch.total_records}</td>
-                <td className="px-4 py-3 font-mono text-xs text-zinc-400" title={batch.root_hash}>
-                  {shortHash(batch.root_hash)}
-                </td>
-                <td className="px-4 py-3">
-                  {batch.stellar_transaction_hash ? (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3">
+        <h2 className="text-3xl font-display text-neo-yellow">AUDIT FEED</h2>
+        <div className="h-1 flex-1 bg-neo-yellow/30" />
+        <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">
+          Newest first
+        </span>
+      </div>
+
+      {batches.length === 0 ? (
+        <div className="bg-surface-1 p-6 border-4 border-neo-yellow/30 text-center">
+          <p className="text-zinc-500 font-bold">No anchored batches yet.</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {batches.map((batch, i) => (
+            <div
+              key={batch.batch_date}
+              className="bg-surface-1 p-4 border-3 border-neo-black shadow-neo hover:shadow-neo-lg transition-all duration-200 hover:-translate-y-1 tilt-3d"
+              style={{ animationDelay: `${i * 0.1}s` }}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="bg-neo-yellow text-neo-black px-3 py-1 border-2 border-neo-black font-bold text-sm">
+                    {batch.batch_date}
+                  </div>
+                  <span className="text-zinc-400 text-sm">
+                    {batch.total_records} records
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <code className="text-xs font-mono text-neo-blue bg-surface-2 px-2 py-1 border border-zinc-700">
+                    {batch.root_hash.slice(0, 16)}...
+                  </code>
+                  {batch.stellar_transaction_hash && (
                     <a
-                      href={getExplorerTxUrl(batch.stellar_transaction_hash)}
+                      href={`https://stellar.expert/explorer/testnet/tx/${batch.stellar_transaction_hash}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300"
+                      className="text-neo-green text-sm font-bold hover:underline"
                     >
-                      View transaction
-                      <ExternalLinkIcon />
+                      TX ↗
                     </a>
-                  ) : (
-                    <span className="text-xs text-zinc-500">No transaction hash stored</span>
                   )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -44,7 +44,7 @@ export default function DocsPage() {
             <span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse
           </a>
           <nav className="nav__links" aria-label="Main">
-            <div className="nav__item"><a className="nav__link" href="/">Dashboard</a></div>
+            <div className="nav__item"><a className="nav__link" href="/staffpurse-web/">Dashboard</a></div>
             <div className="nav__item"><a className="nav__link" href="#repos">Repositories</a></div>
             <div className="nav__item"><a className="nav__link" href="#architecture">Architecture</a></div>
           </nav>
@@ -155,7 +155,7 @@ export default function DocsPage() {
                 <a className="nav__logo" href="#top"><span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse</a>
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
-              <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="/">Dashboard</a></li><li><a href="#architecture">Architecture</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="/staffpurse-web/">Dashboard</a></li><li><a href="#architecture">Architecture</a></li></ul></div>
               <div className="span-2 footer__col"><h3>Repos</h3><ul><li><a href="https://github.com/StaffPurse/staffpurse-app" target="_blank" rel="noopener noreferrer">App</a></li><li><a href="https://github.com/StaffPurse/staffpurse-web" target="_blank" rel="noopener noreferrer">Web</a></li><li><a href="https://github.com/StaffPurse/staffpurse-contracts" target="_blank" rel="noopener noreferrer">Contracts</a></li></ul></div>
               <div className="span-2 footer__col"><h3>Legal</h3><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
               <div className="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Contact</a></li></ul></div>

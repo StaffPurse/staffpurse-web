@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+    <html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,12 +17,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/ui/cards.css" />
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-        <link rel="stylesheet" href="/assets/layout/layout.css" />
-        <link rel="stylesheet" href="/assets/icons/icon.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/system.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/ui/cards.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/motion/motion.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/backgrounds/backgrounds.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/layout/layout.css" />
+        <link rel="stylesheet" href="/staffpurse-web/assets/icons/icon.css" />
         <style>{`:root {
   --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
   --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
@@ -37,14 +37,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   --ly-scale: 0.97;
 }`}</style>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
-        <script src="/assets/backgrounds/backgrounds.js" />
+        <script defer src="/staffpurse-web/assets/backgrounds/backgrounds.js" />
       </head>
       <body>
         {children}
-        <script type="module" src="/assets/system.js" />
-        <script type="module" src="/assets/motion/motion.js" />
-        <script type="module" src="/assets/layout/layout.js" />
-        <script type="module" src="/assets/diagrams/mount.js" />
+        <script type="module" src="/staffpurse-web/assets/system.js" />
+        <script type="module" src="/staffpurse-web/assets/motion/motion.js" />
+        <script type="module" src="/staffpurse-web/assets/layout/layout.js" />
+        <script type="module" src="/staffpurse-web/assets/diagrams/mount.js" />
       </body>
     </html>
   );

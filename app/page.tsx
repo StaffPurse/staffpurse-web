@@ -263,7 +263,7 @@ export default function HomePage() {
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
               <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#audit">Audit</a></li></ul></div>
-              <div className="span-2 footer__col"><h3>Resources</h3><ul><li><a href="/docs">Docs</a></li><li><a href="https://github.com/StaffPurse" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Resources</h3><ul><li><a href="/staffpurse-web/docs">Docs</a></li><li><a href="https://github.com/StaffPurse" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
               <div className="span-2 footer__col"><h3>Legal</h3><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
               <div className="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Contact</a></li></ul></div>
             </div>

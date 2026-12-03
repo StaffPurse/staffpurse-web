@@ -4,9 +4,9 @@ import type { MerkleProof, VerifiableRecord } from './merkle';
 
 export interface AnchorBatch {
   batch_date: string;
-  merkle_root: string;
-  record_count: number;
-  transaction_hash: string | null;
+  root_hash: string;
+  total_records: number;
+  stellar_transaction_hash: string | null;
   anchored_at: string;
 }
 
@@ -62,8 +62,8 @@ export async function fetchRecord(id: string): Promise<VerifiableRecord | null> 
  */
 export async function fetchBatch(batchDate: string): Promise<AnchorBatch | null> {
   const { data, error } = await getClient()
-    .from('batch_anchor')
-    .select('batch_date, merkle_root, record_count, transaction_hash, anchored_at')
+    .from('anchored_batches')
+    .select('batch_date, root_hash, total_records, stellar_transaction_hash, anchored_at')
     .eq('batch_date', batchDate)
     .maybeSingle();
 
@@ -80,7 +80,7 @@ export async function fetchBatch(batchDate: string): Promise<AnchorBatch | null>
  */
 export async function countAnchoredBatches(): Promise<number> {
   const { count, error } = await getClient()
-    .from('batch_anchor')
+    .from('anchored_batches')
     .select('batch_date', { count: 'exact', head: true });
 
   if (error) {
@@ -95,8 +95,8 @@ export async function countAnchoredBatches(): Promise<number> {
  */
 export async function fetchRecentBatches(limit = 10): Promise<AnchorBatch[]> {
   const { data, error } = await getClient()
-    .from('batch_anchor')
-    .select('batch_date, merkle_root, record_count, transaction_hash, anchored_at')
+    .from('anchored_batches')
+    .select('batch_date, root_hash, total_records, stellar_transaction_hash, anchored_at')
     .order('batch_date', { ascending: false })
     .limit(limit);
 

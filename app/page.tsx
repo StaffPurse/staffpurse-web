@@ -72,7 +72,7 @@ export default function HomePage() {
             {batchCount === null ? '—' : batchCount.toLocaleString()}
           </p>
           <p className="mt-1 text-xs text-zinc-500">
-            {error ? 'Unavailable for this deployment' : 'Read from batch_anchor'}
+            {error ? 'Unavailable for this deployment' : 'Read from anchored_batches'}
           </p>
         </div>
         <div className="bg-surface-1 border border-zinc-800 rounded-xl p-5">
@@ -84,7 +84,7 @@ export default function HomePage() {
           </p>
           <p className="mt-1 text-xs text-zinc-500">
             {latest
-              ? `${latest.record_count} records committed`
+              ? `${latest.total_records} records committed`
               : error
                 ? 'Unavailable for this deployment'
                 : 'No batch anchored yet'}

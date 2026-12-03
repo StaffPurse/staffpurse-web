@@ -58,14 +58,14 @@ export const AuditFeed: React.FC<AuditFeedProps> = ({ batches, isLoading, error 
             {batches.map((batch) => (
               <tr key={batch.batch_date}>
                 <td className="px-4 py-3 font-mono text-xs text-zinc-300">{batch.batch_date}</td>
-                <td className="px-4 py-3 text-zinc-400">{batch.record_count}</td>
-                <td className="px-4 py-3 font-mono text-xs text-zinc-400" title={batch.merkle_root}>
-                  {shortHash(batch.merkle_root)}
+                <td className="px-4 py-3 text-zinc-400">{batch.total_records}</td>
+                <td className="px-4 py-3 font-mono text-xs text-zinc-400" title={batch.root_hash}>
+                  {shortHash(batch.root_hash)}
                 </td>
                 <td className="px-4 py-3">
-                  {batch.transaction_hash ? (
+                  {batch.stellar_transaction_hash ? (
                     <a
-                      href={getExplorerTxUrl(batch.transaction_hash)}
+                      href={getExplorerTxUrl(batch.stellar_transaction_hash)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300"

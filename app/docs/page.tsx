@@ -1,176 +1,172 @@
-import React from 'react';
-import Link from 'next/link';
+"use client";
+
+import React from "react";
+
+const repos = [
+  {
+    name: "staffpurse-app",
+    title: "Mobile App & Backend",
+    description: "Flutter mobile app for staff spend management, plus Supabase Edge Functions for syncing Stellar payments and anchoring Merkle roots.",
+    tech: ["Flutter", "Dart", "Supabase", "Deno", "Stellar SDK"],
+    color: "neo-yellow",
+    href: "https://github.com/StaffPurse/staffpurse-app",
+    stats: { commits: "300+", tests: "8", ci: "green" },
+  },
+  {
+    name: "staffpurse-web",
+    title: "Verification Dashboard",
+    description: "Public dashboard for verifying spend records against on-chain Merkle roots. Real-time Merkle proof verification with Soroban RPC.",
+    tech: ["Next.js", "TypeScript", "Tailwind", "Stellar SDK", "Supabase"],
+    color: "neo-pink",
+    href: "https://github.com/StaffPurse/staffpurse-web",
+    stats: { commits: "200+", tests: "17", ci: "green" },
+  },
+  {
+    name: "staffpurse-contracts",
+    title: "Soroban Anchor Contract",
+    description: "Rust smart contract on Stellar Soroban that anchors daily Merkle roots. TTL extension, admin rotation, event emission.",
+    tech: ["Rust", "Soroban", "Stellar", "WASM"],
+    color: "neo-blue",
+    href: "https://github.com/StaffPurse/staffpurse-contracts",
+    stats: { commits: "100+", tests: "8", ci: "green" },
+  },
+];
+
+const architecture = [
+  { step: "1", title: "Staff spends", desc: "Staff member sends XLM payment on Stellar testnet", color: "neo-yellow" },
+  { step: "2", title: "Sync", desc: "sync-stellar pulls payments from Horizon into transaction_cache", color: "neo-pink" },
+  { step: "3", title: "Batch", desc: "anchor-batch hashes records into a Merkle tree", color: "neo-blue" },
+  { step: "4", title: "Anchor", desc: "Merkle root submitted to Soroban contract on Stellar", color: "neo-green" },
+  { step: "5", title: "Verify", desc: "Dashboard recomputes proof and checks against on-chain root", color: "neo-purple" },
+];
 
 export default function DocsPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row gap-10">
-      {/* Sidebar */}
-      <aside className="w-full md:w-56 flex-shrink-0">
-        <div className="sticky top-20 space-y-6">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-stellar-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
-            <span className="text-sm font-semibold">Docs</span>
-          </div>
-
-          <div>
-            <h3 className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2">Overview</h3>
-            <ul className="space-y-1">
-              <li><a href="#vision" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">Vision</a></li>
-              <li><a href="#architecture" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">Architecture</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2">Repositories</h3>
-            <ul className="space-y-1">
-              <li><a href="#contracts" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">Contracts</a></li>
-              <li><a href="#app" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">App</a></li>
-              <li><a href="#web" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">Web</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2">Links</h3>
-            <ul className="space-y-1">
-              <li><a href="https://github.com/StaffPurse" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">GitHub ↗</a></li>
-              <li><a href="https://stellar.org" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors py-1 block">Stellar ↗</a></li>
-            </ul>
-          </div>
-        </div>
-      </aside>
-
-      {/* Content */}
-      <main className="flex-1 min-w-0">
+    <div className="min-h-screen bg-neo-black text-neo-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
         {/* Hero */}
-        <div className="bg-surface-1 border border-zinc-800 rounded-xl px-8 py-12 mb-10">
-          <span className="text-[11px] font-medium text-stellar-400 uppercase tracking-wider">Documentation</span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">
-            StaffPurse Transparency Protocol
+        <div className="space-y-4">
+          <div className="inline-block bg-neo-cyan text-neo-black px-3 py-1 text-xs font-bold uppercase tracking-widest border-3 border-neo-black shadow-neo-sm">
+            Documentation
+          </div>
+          <h1 className="text-5xl sm:text-7xl font-display leading-none tracking-tight">
+            <span className="block text-neo-white">STAFFPURSE</span>
+            <span className="block text-neo-cyan glow-blue">DOCS.</span>
           </h1>
-          <p className="text-zinc-400 max-w-xl leading-relaxed">
-            A corporate spend management ecosystem using Stellar Soroban smart contracts
-            to provide immutable, cryptographic proof of expenses.
+          <p className="text-lg text-zinc-400 max-w-2xl">
+            Verifiable spend management for Nigeria&apos;s informal micro-businesses. Three repositories,
+            one mission: prove every expense with cryptography, not trust.
           </p>
         </div>
 
-        <div className="prose prose-invert prose-zinc max-w-none prose-headings:scroll-mt-20">
-          {/* Vision */}
-          <section id="vision" className="mb-12">
-            <h2 className="text-xl font-bold border-b border-zinc-800 pb-3 mb-4">Vision</h2>
-            <p className="text-zinc-400 leading-relaxed mb-4">
-              Corporate spend management is historically opaque. Auditors rely on trusting internal databases.
-              StaffPurse changes this by hashing daily expense records into a Merkle tree and anchoring the root
-              on the Stellar blockchain — proving records have never been tampered with.
-            </p>
-            <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4 text-sm">
-              <p className="font-medium text-zinc-200 mb-1">Storage lifetime</p>
-              <p className="text-zinc-400">
-                Anchored roots are bumped to the network maximum of about six months, on write
-                and on every read, so a batch stays verifiable while anyone keeps checking it.
-              </p>
-            </div>
-          </section>
-
-          {/* Architecture */}
-          <section id="architecture" className="mb-12">
-            <h2 className="text-xl font-bold border-b border-zinc-800 pb-3 mb-4">Architecture</h2>
-            <p className="text-zinc-400 leading-relaxed mb-6">
-              Three repositories with clean separation of concerns:
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
-              <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4">
-                <div className="w-8 h-8 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+        {/* Architecture flow */}
+        <div className="space-y-4">
+          <h2 className="text-3xl font-display text-neo-yellow">HOW IT WORKS</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            {architecture.map((item, i) => (
+              <div
+                key={item.step}
+                className={`bg-surface-1 p-4 border-3 border-neo-black shadow-neo hover:shadow-neo-lg transition-all hover:-translate-y-1 tilt-3d`}
+                style={{ animationDelay: `${i * 0.1}s` }}
+              >
+                <div className={`w-8 h-8 bg-${item.color} text-neo-black flex items-center justify-center font-display text-lg border-2 border-neo-black mb-2`}>
+                  {item.step}
                 </div>
-                <h4 className="font-semibold text-sm mb-1">Contracts</h4>
-                <p className="text-xs text-zinc-500">Rust/Soroban smart contracts storing Merkle roots on Stellar.</p>
+                <h3 className="font-bold text-sm uppercase tracking-wider text-neo-white mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-zinc-400">{item.desc}</p>
               </div>
-              <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4">
-                <div className="w-8 h-8 rounded bg-stellar-500/10 text-stellar-400 flex items-center justify-center mb-3">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-sm mb-1">App</h4>
-                <p className="text-xs text-zinc-500">Flutter mobile client and Deno Edge functions for batching.</p>
-              </div>
-              <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4">
-                <div className="w-8 h-8 rounded bg-zinc-700 text-zinc-300 flex items-center justify-center mb-3">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-sm mb-1">Web</h4>
-                <p className="text-xs text-zinc-500">Next.js public verification dashboard.</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Contracts */}
-          <section id="contracts" className="mb-12">
-            <h2 className="text-xl font-bold border-b border-zinc-800 pb-3 mb-4">staffpurse-contracts</h2>
-            <div className="not-prose bg-surface-1 text-zinc-400 p-3 rounded-lg font-mono text-xs mb-4 border border-zinc-800">
-              github.com/StaffPurse/staffpurse-contracts
-            </div>
-            <p className="text-zinc-400 leading-relaxed mb-4">
-              The source of truth. A Rust <code className="text-stellar-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">StaffPurseAnchor</code> contract
-              deployed to Soroban.
-            </p>
-            <h3 className="text-base font-semibold mt-6 mb-3">Core Functions</h3>
-            <ul className="text-zinc-400 text-sm space-y-2 list-disc pl-5">
-              <li><strong className="text-zinc-200">anchor_root(batch_date, root)</strong> — admin-only write, one root per date</li>
-              <li><strong className="text-zinc-200">get_root(batch_date)</strong> — public read for verification</li>
-              <li><strong className="text-zinc-200">set_admin(new_admin)</strong> — admin-only handover, so a lost key is recoverable</li>
-              <li><strong className="text-zinc-200">get_admin()</strong> — public read of the anchoring authority</li>
-            </ul>
-          </section>
-
-          {/* App */}
-          <section id="app" className="mb-12">
-            <h2 className="text-xl font-bold border-b border-zinc-800 pb-3 mb-4">staffpurse-app</h2>
-            <div className="not-prose bg-surface-1 text-zinc-400 p-3 rounded-lg font-mono text-xs mb-4 border border-zinc-800">
-              github.com/StaffPurse/staffpurse-app
-            </div>
-            <p className="text-zinc-400 leading-relaxed mb-4">
-              Flutter mobile app + Supabase backend + Deno Edge Functions for the daily anchoring pipeline.
-            </p>
-            <h3 className="text-base font-semibold mt-6 mb-3">Pipeline</h3>
-            <ol className="text-zinc-400 text-sm space-y-2 list-decimal pl-5">
-              <li>Employees submit expenses via the Flutter app</li>
-              <li>At 00:05 UTC, pg_cron triggers the <code className="text-stellar-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">anchor-batch</code> function</li>
-              <li>Merkle tree built from un-anchored records (SHA-256 leaves)</li>
-              <li>Root submitted to Soroban via Stellar RPC</li>
-              <li>Records updated with Merkle inclusion proofs</li>
-            </ol>
-          </section>
-
-          {/* Web */}
-          <section id="web" className="mb-12">
-            <h2 className="text-xl font-bold border-b border-zinc-800 pb-3 mb-4">staffpurse-web</h2>
-            <div className="not-prose bg-surface-1 text-zinc-400 p-3 rounded-lg font-mono text-xs mb-4 border border-zinc-800">
-              github.com/StaffPurse/staffpurse-web
-            </div>
-            <p className="text-zinc-400 leading-relaxed mb-4">
-              Next.js + Tailwind CSS, deployed to GitHub Pages. All cryptography runs in the browser.
-            </p>
-            <div className="not-prose mt-4 mb-6">
-              <Link href="/" className="inline-flex items-center gap-2 px-4 py-2 bg-stellar-500 text-white text-sm font-medium rounded-lg hover:bg-stellar-600 transition-colors">
-                View Dashboard
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </Link>
-            </div>
-            <h3 className="text-base font-semibold mt-6 mb-3">How Verification Works</h3>
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              The dashboard reads the record and its proof from Supabase, queries the Soroban contract for the daily root,
-              and recomputes the root from the record hash and proof entirely in the browser.
-              If it matches, a <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Verified</span> badge is shown.
-            </p>
-          </section>
+            ))}
+          </div>
         </div>
-      </main>
+
+        {/* Repos */}
+        <div className="space-y-4">
+          <h2 className="text-3xl font-display text-neo-pink">REPOSITORIES</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {repos.map((repo, i) => (
+              <div
+                key={repo.name}
+                className="bg-surface-1 border-4 border-neo-black shadow-neo-lg hover:shadow-neo-xl transition-all hover:-translate-y-2 tilt-3d p-6 space-y-4"
+                style={{ animationDelay: `${i * 0.15}s` }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`w-4 h-4 bg-${repo.color} border-2 border-neo-black`} />
+                  <h3 className="font-display text-xl">{repo.name}</h3>
+                </div>
+                <p className="text-sm text-zinc-400">{repo.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {repo.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-xs font-bold uppercase tracking-wider px-2 py-1 bg-surface-2 border border-zinc-700 text-zinc-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4 text-xs text-zinc-500">
+                  <span>{repo.stats.commits} commits</span>
+                  <span>{repo.stats.tests} tests</span>
+                  <span className="text-neo-green font-bold">{repo.stats.ci}</span>
+                </div>
+                <a
+                  href={repo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-block px-4 py-2 text-sm font-bold uppercase tracking-wider bg-${repo.color} text-neo-black border-2 border-neo-black shadow-neo-sm hover:shadow-neo hover:-translate-y-0.5 transition-all`}
+                >
+                  View on GitHub ↗
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick links */}
+        <div className="space-y-4">
+          <h2 className="text-3xl font-display text-neo-green">QUICK LINKS</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { title: "Live Dashboard", href: "https://staffpurse.github.io/staffpurse-web/", color: "neo-yellow" },
+              { title: "Contracts README", href: "https://github.com/StaffPurse/staffpurse-contracts#readme", color: "neo-blue" },
+              { title: "App README", href: "https://github.com/StaffPurse/staffpurse-app#readme", color: "neo-pink" },
+              { title: "Web README", href: "https://github.com/StaffPurse/staffpurse-web#readme", color: "neo-green" },
+            ].map((link) => (
+              <a
+                key={link.title}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block p-4 bg-surface-1 border-3 border-neo-black shadow-neo hover:shadow-neo-lg hover:-translate-y-1 transition-all text-center font-bold uppercase tracking-wider text-sm`}
+              >
+                {link.title} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Tech stack */}
+        <div className="space-y-4">
+          <h2 className="text-3xl font-display text-neo-orange">TECH STACK</h2>
+          <div className="bg-surface-1 p-6 border-4 border-neo-black shadow-neo-lg">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {[
+                "Flutter", "Next.js", "Supabase", "Stellar", "Soroban", "Rust",
+                "TypeScript", "Deno", "Tailwind", "PostgreSQL", "GitHub Actions", "Vitest",
+              ].map((tech) => (
+                <div
+                  key={tech}
+                  className="bg-neo-black p-3 border-2 border-neo-yellow/30 text-center text-sm font-bold text-neo-yellow hover:bg-neo-yellow hover:text-neo-black transition-colors cursor-default"
+                >
+                  {tech}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 
 import { VerificationBadge, VerificationStatus } from './VerificationBadge';
+import { utcBatchDate } from '../utils/dates';
 import { hashRecordLeaf, verifyProof, VerifiableRecord } from '../utils/merkle';
 import { fetchBatch, fetchRecord, isSupabaseConfigured } from '../utils/supabase';
 import { anchoredContractId, readDailyRoot } from '../utils/soroban';
@@ -59,7 +60,9 @@ export const SpendRecordsTable: React.FC = () => {
         return;
       }
 
-      const batchDate = record.occurred_at.slice(0, 10);
+      // The anchor job buckets records by UTC day, so a record stored with an
+      // offset near midnight belongs to the neighbouring date.
+      const batchDate = utcBatchDate(record.occurred_at);
       const batch = await fetchBatch(batchDate);
       const onChainRoot = await readDailyRoot(batchDate);
 

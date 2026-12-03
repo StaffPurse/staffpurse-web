@@ -11,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bmoni: {
+        stellar: {
           50: '#fdf4ff',
           100: '#fae8ff',
           200: '#f5d0fe',

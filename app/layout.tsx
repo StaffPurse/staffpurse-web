@@ -23,7 +23,7 @@ export default function RootLayout({
         <header className="sticky top-0 z-50 bg-surface-0/80 backdrop-blur-md border-b border-zinc-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-bmoni-500 flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-8 h-8 rounded-lg bg-stellar-500 flex items-center justify-center text-white font-bold text-sm">
                 S
               </div>
               <span className="font-semibold text-sm tracking-tight">StaffPurse</span>
@@ -56,7 +56,7 @@ export default function RootLayout({
         <footer className="border-t border-zinc-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 rounded bg-bmoni-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
+              <div className="w-5 h-5 rounded bg-stellar-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
               <span>StaffPurse</span>
             </div>
             <div className="flex items-center gap-6">

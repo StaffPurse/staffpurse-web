@@ -8,7 +8,7 @@ export default function DocsPage() {
       <aside className="w-full md:w-56 flex-shrink-0">
         <div className="sticky top-20 space-y-6">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-bmoni-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
+            <div className="w-6 h-6 rounded bg-stellar-500 flex items-center justify-center text-white font-bold text-[10px]">S</div>
             <span className="text-sm font-semibold">Docs</span>
           </div>
 
@@ -41,7 +41,7 @@ export default function DocsPage() {
       <main className="flex-1 min-w-0">
         {/* Hero */}
         <div className="bg-surface-1 border border-zinc-800 rounded-xl px-8 py-12 mb-10">
-          <span className="text-[11px] font-medium text-bmoni-400 uppercase tracking-wider">Documentation</span>
+          <span className="text-[11px] font-medium text-stellar-400 uppercase tracking-wider">Documentation</span>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">
             StaffPurse Transparency Protocol
           </h1>
@@ -87,7 +87,7 @@ export default function DocsPage() {
                 <p className="text-xs text-zinc-500">Rust/Soroban smart contracts storing Merkle roots on Stellar.</p>
               </div>
               <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4">
-                <div className="w-8 h-8 rounded bg-bmoni-500/10 text-bmoni-400 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded bg-stellar-500/10 text-stellar-400 flex items-center justify-center mb-3">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
@@ -114,7 +114,7 @@ export default function DocsPage() {
               github.com/StaffPurse/staffpurse-contracts
             </div>
             <p className="text-zinc-400 leading-relaxed mb-4">
-              The source of truth. A Rust <code className="text-bmoni-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">StaffPurseAnchor</code> contract
+              The source of truth. A Rust <code className="text-stellar-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">StaffPurseAnchor</code> contract
               deployed to Soroban.
             </p>
             <h3 className="text-base font-semibold mt-6 mb-3">Core Functions</h3>
@@ -138,7 +138,7 @@ export default function DocsPage() {
             <h3 className="text-base font-semibold mt-6 mb-3">Pipeline</h3>
             <ol className="text-zinc-400 text-sm space-y-2 list-decimal pl-5">
               <li>Employees submit expenses via the Flutter app</li>
-              <li>At 00:05 UTC, pg_cron triggers the <code className="text-bmoni-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">anchor-batch</code> function</li>
+              <li>At 00:05 UTC, pg_cron triggers the <code className="text-stellar-400 bg-surface-2 px-1.5 py-0.5 rounded text-xs">anchor-batch</code> function</li>
               <li>Merkle tree built from un-anchored records (SHA-256 leaves)</li>
               <li>Root submitted to Soroban via Stellar RPC</li>
               <li>Records updated with Merkle inclusion proofs</li>
@@ -155,7 +155,7 @@ export default function DocsPage() {
               Next.js + Tailwind CSS, deployed to GitHub Pages. All cryptography runs in the browser.
             </p>
             <div className="not-prose mt-4 mb-6">
-              <Link href="/" className="inline-flex items-center gap-2 px-4 py-2 bg-bmoni-500 text-white text-sm font-medium rounded-lg hover:bg-bmoni-600 transition-colors">
+              <Link href="/" className="inline-flex items-center gap-2 px-4 py-2 bg-stellar-500 text-white text-sm font-medium rounded-lg hover:bg-stellar-600 transition-colors">
                 View Dashboard
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

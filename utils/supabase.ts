@@ -38,7 +38,7 @@ function getClient(): SupabaseClient {
 export async function fetchRecord(id: string): Promise<VerifiableRecord | null> {
   const { data, error } = await getClient()
     .from('transaction_cache')
-    .select('id, bmoni_transaction_id, stellar_transaction_hash, amount_ngn, occurred_at, merkle_proof')
+    .select('id, stellar_transaction_hash, amount_ngn, occurred_at, merkle_proof')
     .eq('id', id)
     .maybeSingle();
 
@@ -52,7 +52,7 @@ export async function fetchRecord(id: string): Promise<VerifiableRecord | null> 
 
   return {
     id: data.id,
-    transaction_id: data.stellar_transaction_hash ?? data.bmoni_transaction_id,
+    transaction_id: data.stellar_transaction_hash,
     amount_ngn: data.amount_ngn,
     occurred_at: data.occurred_at,
     merkle_proof: (data.merkle_proof as MerkleProof | null) ?? null,

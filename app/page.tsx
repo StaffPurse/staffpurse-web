@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AuditFeed } from "../components/AuditFeed";
 import { FAQSection } from "../components/FAQSection";
@@ -19,13 +19,11 @@ export default function HomePage() {
   const [batchCount, setBatchCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) {
       setError(
-        "This deployment has no Supabase credentials. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, or open the copy deployed from the repository.",
+        "This deployment has no Supabase credentials. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
       );
       setIsLoading(false);
       return;
@@ -51,182 +49,232 @@ export default function HomePage() {
     };
   }, []);
 
-  useEffect(() => {
-    const handleMouse = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouse);
-    return () => window.removeEventListener("mousemove", handleMouse);
-  }, []);
-
   const latest = batches[0];
 
   return (
-    <div className="min-h-screen bg-neo-black text-neo-white overflow-hidden relative noise-overlay">
-      {/* Animated background grid */}
-      <div className="fixed inset-0 grid-bg opacity-50 pointer-events-none" />
-
-      {/* Floating 3D shapes */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute w-32 h-32 border-4 border-neo-yellow bg-neo-yellow/10 float-3d"
-          style={{
-            top: "10%",
-            left: "5%",
-            transform: `translate(${mousePos.x * 0.02}px, ${mousePos.y * 0.02}px)`,
-          }}
-        />
-        <div
-          className="absolute w-24 h-24 border-4 border-neo-pink bg-neo-pink/10 float-3d"
-          style={{
-            top: "60%",
-            right: "8%",
-            animationDelay: "1s",
-            transform: `translate(${mousePos.x * -0.015}px, ${mousePos.y * -0.015}px)`,
-          }}
-        />
-        <div
-          className="absolute w-20 h-20 border-4 border-neo-blue bg-neo-blue/10 float-3d rotate-45"
-          style={{
-            bottom: "20%",
-            left: "15%",
-            animationDelay: "2s",
-            transform: `translate(${mousePos.x * 0.01}px, ${mousePos.y * 0.01}px)`,
-          }}
-        />
-        <div
-          className="absolute w-16 h-16 border-4 border-neo-green bg-neo-green/10 float-3d"
-          style={{
-            top: "30%",
-            right: "20%",
-            animationDelay: "0.5s",
-            transform: `translate(${mousePos.x * -0.02}px, ${mousePos.y * 0.01}px)`,
-          }}
-        />
-      </div>
-
-      {/* Marquee banner */}
-      <div className="relative z-10 bg-neo-yellow text-neo-black border-b-4 border-neo-black overflow-hidden py-2">
-        <div className="marquee whitespace-nowrap flex gap-8 font-display text-sm tracking-wider">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="mx-4">
-              ⚡ STAFFPURSE — VERIFIABLE SPEND MANAGEMENT ON STELLAR ⚡
-            </span>
-          ))}
+    <>
+      {/* NAV */}
+      <header className="nav">
+        <div className="wrap nav__bar">
+          <a className="skip-link" href="#top">Skip to content</a>
+          <a className="nav__logo" href="#top">
+            <span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse
+          </a>
+          <nav className="nav__links" aria-label="Main">
+            <div className="nav__item"><a className="nav__link" href="#features">Features</a></div>
+            <div className="nav__item"><a className="nav__link" href="#how-it-works">How it works</a></div>
+            <div className="nav__item"><a className="nav__link" href="#audit">Audit</a></div>
+            <div className="nav__item"><a className="nav__link" href="#faq">FAQ</a></div>
+          </nav>
+          <div className="nav__actions">
+            <a className="btn btn--primary" href="#audit">Verify a spend</a>
+          </div>
+          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+          </button>
         </div>
-      </div>
+      </header>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
-        {/* Hero Section */}
-        <div ref={heroRef} className="space-y-6 perspective-container">
-          <div className="flex flex-col lg:flex-row gap-6 items-start">
-            {/* Title block */}
-            <div className="flex-1 space-y-4">
-              <div className="inline-block bg-neo-pink text-neo-black px-3 py-1 text-xs font-bold uppercase tracking-widest border-3 border-neo-black shadow-neo-sm animate-bounce-in">
-                Spend Verification Dashboard
-              </div>
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display leading-none tracking-tight">
-                <span className="block text-neo-white">VERIFY</span>
-                <span className="block text-neo-yellow glow-yellow">EVERY</span>
-                <span className="block text-neo-pink glow-pink">PENNY.</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed">
-                Every corporate expense is committed to a daily Merkle tree and anchored on the Stellar
-                blockchain. No trust required. Verify it yourself.
-              </p>
-            </div>
-
-            {/* Stats cards with 3D effect */}
-            <div className="grid grid-cols-2 gap-4 w-full lg:w-auto">
-              <div className="bg-neo-yellow text-neo-black p-6 border-4 border-neo-black shadow-neo-lg tilt-3d animate-slide-in-right stagger-1">
-                <div className="text-4xl font-display">{batchCount ?? "—"}</div>
-                <div className="text-xs font-bold uppercase tracking-wider mt-1">Batches Anchored</div>
-              </div>
-              <div className="bg-neo-blue text-neo-black p-6 border-4 border-neo-black shadow-neo-lg tilt-3d animate-slide-in-right stagger-2">
-                <div className="text-4xl font-display">
-                  {latest ? latest.total_records : "—"}
+      <main id="top">
+        {/* HERO - collage layout */}
+        <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text hero-collage">
+              <div className="hero-copy span-5">
+                <h1 id="hero-h">Verifiable spend management for teams on Stellar.</h1>
+                <p className="t-lead">Every corporate expense is committed to a daily Merkle tree and anchored on the Stellar blockchain. Verify it yourself, without trusting anyone.</p>
+                <div className="btn-row">
+                  <a className="btn btn--primary" href="#audit">Verify a spend<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+                  <a className="btn btn--secondary" href="#how-it-works">How it works</a>
                 </div>
-                <div className="text-xs font-bold uppercase tracking-wider mt-1">Latest Records</div>
+                <p className="t-small muted" style={{ marginTop: "var(--s-4)" }}>No invented numbers. Every record is a real transaction on Stellar testnet.</p>
+                <dl className="hero-facts">
+                  <div><dt>Batches anchored</dt><dd>{batchCount ?? "—"}</dd></div>
+                  <div><dt>Latest records</dt><dd>{latest ? latest.total_records : "—"}</dd></div>
+                  <div><dt>Network</dt><dd>{NETWORK.toUpperCase()}</dd></div>
+                </dl>
               </div>
-              <div className="bg-neo-green text-neo-black p-6 border-4 border-neo-black shadow-neo-lg tilt-3d animate-slide-in-right stagger-3">
-                <div className="text-4xl font-display">{NETWORK.toUpperCase()}</div>
-                <div className="text-xs font-bold uppercase tracking-wider mt-1">Network</div>
-              </div>
-              <div className="bg-neo-purple text-neo-black p-6 border-4 border-neo-black shadow-neo-lg tilt-3d animate-slide-in-right stagger-4">
-                <div className="text-4xl font-display">
-                  {isLoading ? "..." : "LIVE"}
+              <div className="hero-visual">
+                <div className="panel" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "var(--s-6)" }}>
+                  <div style={{ background: "var(--p-surface)", borderRadius: "var(--r-md)", padding: "var(--s-5)", marginBottom: "var(--s-4)" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--s-3)" }}>
+                      <span className="t-label" style={{ color: "var(--p-muted)" }}>Latest batch</span>
+                      <span style={{ background: "var(--p-accent)", color: "var(--p-accent-ink)", padding: "2px 8px", borderRadius: "var(--r-sm)", fontSize: "var(--t-small)", fontWeight: 500 }}>Anchored</span>
+                    </div>
+                    <div style={{ fontFamily: "var(--font-mono)", fontSize: "var(--t-small)", color: "var(--p-ink)", wordBreak: "break-all" }}>
+                      {latest ? latest.root_hash.slice(0, 32) + "..." : "Loading..."}
+                    </div>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--s-3)" }}>
+                    <div style={{ background: "var(--p-surface)", borderRadius: "var(--r-md)", padding: "var(--s-4)" }}>
+                      <div className="t-small" style={{ color: "var(--p-muted)" }}>Records</div>
+                      <div className="t-h3" style={{ color: "var(--p-ink)" }}>{latest ? latest.total_records : "—"}</div>
+                    </div>
+                    <div style={{ background: "var(--p-surface)", borderRadius: "var(--r-md)", padding: "var(--s-4)" }}>
+                      <div className="t-small" style={{ color: "var(--p-muted)" }}>Date</div>
+                      <div className="t-h3" style={{ color: "var(--p-ink)" }}>{latest ? latest.batch_date : "—"}</div>
+                    </div>
+                  </div>
+                  {latest?.stellar_transaction_hash && (
+                    <a
+                      href={`https://stellar.expert/explorer/testnet/tx/${latest.stellar_transaction_hash}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--secondary"
+                      style={{ marginTop: "var(--s-4)", width: "100%", justifyContent: "center" }}
+                    >
+                      View on Stellar explorer
+                    </a>
+                  )}
                 </div>
-                <div className="text-xs font-bold uppercase tracking-wider mt-1">Status</div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Error banner */}
-          {error && (
-            <div className="bg-neo-red text-neo-black p-4 border-4 border-neo-black shadow-neo font-bold animate-bounce-in">
-              ⚠ {error}
+        {/* FEATURES - 2 screen section */}
+        <section className="section g2" id="features" aria-labelledby="features-h">
+          <div className="wrap">
+            <div className="group">
+              <div className="section-head">
+                <h2 id="features-h">What it does. <span className="muted">Four things, one system.</span></h2>
+              </div>
+              <div className="grid">
+                <article className="card card--row card--open span-6">
+                  <h3>Anchor daily Merkle roots</h3>
+                  <p>Every spend record is hashed into a daily Merkle tree. The root is submitted to a Soroban contract on Stellar. Tamper-proof by design.</p>
+                  <div className="panel" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--p-surface)" }}>
+                    <div style={{ textAlign: "center", padding: "var(--s-4)" }}>
+                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "var(--t-small)", color: "var(--p-muted)", marginBottom: "var(--s-2)" }}>Merkle Root</div>
+                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "var(--t-body)", color: "var(--p-accent)", fontWeight: 500 }}>a3f7...9e2b</div>
+                    </div>
+                  </div>
+                </article>
+                <article className="card card--row card--open span-6">
+                  <h3>Verify any record</h3>
+                  <p>Paste a transaction hash. The dashboard recomputes the Merkle proof and checks it against the on-chain root. No trust required.</p>
+                  <div className="panel" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--p-surface)" }}>
+                    <div style={{ textAlign: "center", padding: "var(--s-4)" }}>
+                      <div style={{ fontSize: "var(--t-h3)", color: "var(--p-accent)", fontWeight: 500, marginBottom: "var(--s-2)" }}>Verified</div>
+                      <div style={{ fontSize: "var(--t-small)", color: "var(--p-muted)" }}>Proof matches on-chain root</div>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
-          )}
-        </div>
-
-        {/* Latest batch info */}
-        {latest && (
-          <div className="bg-neo-white text-neo-black p-6 border-4 border-neo-black shadow-neo-xl animate-slide-up">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-1">Latest Anchored Batch</div>
-                <div className="text-2xl font-display">{latest.batch_date}</div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <span className="bg-neo-yellow px-3 py-1 border-2 border-neo-black text-sm font-bold">
-                  {latest.total_records} records
-                </span>
-                <span className="bg-neo-blue px-3 py-1 border-2 border-neo-black text-sm font-bold font-mono">
-                  {latest.root_hash.slice(0, 12)}...
-                </span>
-                {latest.stellar_transaction_hash && (
-                  <a
-                    href={`https://stellar.expert/explorer/testnet/tx/${latest.stellar_transaction_hash}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-neo-green px-3 py-1 border-2 border-neo-black text-sm font-bold hover:bg-neo-green/80 transition-colors"
-                  >
-                    View on Stellar ↗
-                  </a>
-                )}
-              </div>
+            <div className="grid">
+              <article className="card card--row card--open span-6">
+                <h3>Sync from Stellar</h3>
+                <p>The sync-stellar function pulls payments from Horizon testnet into the transaction cache. Automated, scheduled, reliable.</p>
+                <div className="panel" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--p-surface)" }}>
+                  <div style={{ textAlign: "center", padding: "var(--s-4)" }}>
+                    <div style={{ fontSize: "var(--t-h3)", color: "var(--p-accent)", fontWeight: 500, marginBottom: "var(--s-2)" }}>Synced</div>
+                    <div style={{ fontSize: "var(--t-small)", color: "var(--p-muted)" }}>Payments from Horizon</div>
+                  </div>
+                </div>
+              </article>
+              <article className="card card--row card--open span-6">
+                <h3>Open source</h3>
+                <p>Three repositories. App, web, contracts. All code is public. Read it, fork it, audit it.</p>
+                <div className="panel" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--p-surface)" }}>
+                  <div style={{ textAlign: "center", padding: "var(--s-4)" }}>
+                    <div style={{ fontSize: "var(--t-h3)", color: "var(--p-accent)", fontWeight: 500, marginBottom: "var(--s-2)" }}>3 repos</div>
+                    <div style={{ fontSize: "var(--t-small)", color: "var(--p-muted)" }}>App, web, contracts</div>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
-        )}
+        </section>
 
-        {/* Audit Feed */}
-        <div className="animate-slide-up stagger-2">
-          <AuditFeed batches={batches} />
-        </div>
+        {/* HOW IT WORKS */}
+        <section className="section" id="how-it-works" aria-labelledby="how-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="how-h">How it works. <span className="muted">Five steps, end to end.</span></h2>
+            </div>
+            <div className="grid" style={{ marginTop: "var(--s-6)" }}>
+              {[
+                { step: "1", title: "Staff spends", desc: "A staff member sends an XLM payment on Stellar testnet." },
+                { step: "2", title: "Sync", desc: "sync-stellar pulls payments from Horizon into the transaction cache." },
+                { step: "3", title: "Batch", desc: "anchor-batch hashes records into a Merkle tree." },
+                { step: "4", title: "Anchor", desc: "The Merkle root is submitted to a Soroban contract on Stellar." },
+                { step: "5", title: "Verify", desc: "The dashboard recomputes the proof and checks against the on-chain root." },
+              ].map((item) => (
+                <div key={item.step} className="card card--row card--open span-4" style={{ textAlign: "center" }}>
+                  <div style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--p-accent)", color: "var(--p-accent-ink)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--s-3)", fontWeight: 600, fontSize: "var(--t-body)" }}>
+                    {item.step}
+                  </div>
+                  <h3 style={{ marginBottom: "var(--s-2)" }}>{item.title}</h3>
+                  <p className="t-small muted">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {/* Spend Records Table */}
-        <div className="animate-slide-up stagger-3">
-          <SpendRecordsTable />
-        </div>
+        {/* AUDIT FEED */}
+        <section className="section" id="audit" aria-labelledby="audit-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="audit-h">Audit feed. <span className="muted">Newest batches first.</span></h2>
+            </div>
+            {error && (
+              <div style={{ background: "var(--p-surface)", border: "1px solid var(--p-muted)", borderRadius: "var(--r-md)", padding: "var(--s-4)", marginTop: "var(--s-4)", color: "var(--p-ink)" }}>
+                {error}
+              </div>
+            )}
+            <div style={{ marginTop: "var(--s-6)" }}>
+              <AuditFeed batches={batches} />
+            </div>
+            <div style={{ marginTop: "var(--s-6)" }}>
+              <SpendRecordsTable />
+            </div>
+          </div>
+        </section>
 
         {/* FAQ */}
-        <div className="animate-slide-up stagger-4">
-          <FAQSection />
-        </div>
-
-        {/* Footer */}
-        <footer className="border-t-4 border-neo-yellow pt-8 pb-4">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="font-display text-2xl text-neo-yellow">STAFFPURSE</div>
-            <div className="text-sm text-zinc-500">
-              Verifiable spend management on Stellar.{" "}
-              <a href="https://github.com/StaffPurse" className="text-neo-pink underline hover:text-neo-pink/80">
-                GitHub
-              </a>
+        <section className="section" id="faq" aria-labelledby="faq-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="faq-h">Questions. <span className="muted">The ones people ask.</span></h2>
+            </div>
+            <div style={{ marginTop: "var(--s-6)" }}>
+              <FAQSection />
             </div>
           </div>
-        </footer>
-      </div>
-    </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
+      <footer className="footer closing" id="contact" aria-labelledby="close-h">
+        <div className="wrap">
+          <div className="closing__cta close--type">
+            <div className="section-head">
+              <h2 id="close-h">Verify a spend.</h2>
+              <p>Paste a transaction hash and check it against the on-chain Merkle root.</p>
+            </div>
+            <a className="btn btn--primary btn--xl btn--wide" href="#audit">Verify a spend<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+          <div className="closing__links">
+            <div className="grid">
+              <div className="span-4 stack-4">
+                <a className="nav__logo" href="#top"><span className="mark" data-mark="wordmark" aria-hidden="true" />StaffPurse</a>
+                <p className="footer__lede">Verifiable spend management on Stellar.</p>
+              </div>
+              <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#audit">Audit</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Resources</h3><ul><li><a href="/docs">Docs</a></li><li><a href="https://github.com/StaffPurse" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Legal</h3><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Contact</a></li></ul></div>
+            </div>
+            <div className="footer__legal">
+              <span>&copy; 2026 StaffPurse</span>
+              <div className="socials" />
+              <a className="credits" href="#">Photographs via StaffPurse</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }

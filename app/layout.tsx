@@ -1,6 +1,5 @@
 import React from "react";
 import "./globals.css";
-import TasteSkillScripts from "../components/TasteSkillScripts";
 
 export const metadata = {
   title: "StaffPurse — Verifiable Spend Management",
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <TasteSkillScripts />
       </body>
     </html>
   );

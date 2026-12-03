@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Contract, SorobanRpc, TransactionBuilder, Networks, nativeToScVal, Keypair, Account } from "@stellar/stellar-sdk";
+import { useEffect, useState } from 'react';
+
+import { isChainConfigured, readDailyRoot } from '../utils/soroban';
 
 export interface UseDailyRootResult {
   root: string | null;
@@ -13,7 +14,11 @@ export interface UseDailyRootResult {
 const rootCache = new Map<string, string>();
 
 /**
- * Hook to query the anchored Merkle root for a given date from the Soroban smart contract.
+ * Reads the anchored Merkle root for a given batch date from the Soroban
+ * contract.
+ *
+ * There is deliberately no offline fallback: a made up root would verify a
+ * tampered record just as happily as a real one.
  *
  * @param batchDate - Date in 'YYYY-MM-DD' format (e.g. '2026-09-09')
  */
@@ -35,83 +40,35 @@ export function useDailyRoot(batchDate: string | null): UseDailyRootResult {
       return;
     }
 
-    let isMounted = true;
+    if (!isChainConfigured()) {
+      setRoot(null);
+      setError('NEXT_PUBLIC_CONTRACT_ID is not set, so no anchored root can be read');
+      setIsLoading(false);
+      return;
+    }
+
+    let active = true;
     setIsLoading(true);
     setError(null);
 
-    async function fetchRoot() {
-      try {
-        const rpcUrl = process.env.NEXT_PUBLIC_SOROBAN_RPC_URL || 'https://soroban-testnet.stellar.org';
-        const contractId = process.env.NEXT_PUBLIC_ANCHOR_CONTRACT_ID || 'CBBIYZV3L4K5RZAO7HD76A4WHT2JGGTN7ESAGPLZ3OMCJLSCSDLQTYBJ';
-
-        // Offline / Mock mode fallback
-        if (process.env.NEXT_PUBLIC_USE_MOCKS === 'true') {
-          // Synthetic deterministic hash for demonstration/development
-          const mockRoot = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-          if (isMounted) {
-            rootCache.set(batchDate as string, mockRoot);
-            setRoot(mockRoot);
-            setIsLoading(false);
-          }
-          return;
+    readDailyRoot(batchDate)
+      .then((value) => {
+        if (!active) return;
+        if (value) {
+          rootCache.set(batchDate, value);
         }
-
-        const server = new SorobanRpc.Server(rpcUrl);
-        const contract = new Contract(contractId);
-        
-        // Remove hyphens for symbol 'YYYYMMDD'
-        const symbolStr = batchDate!.replace(/-/g, "");
-        const scValSymbol = nativeToScVal(symbolStr, { type: "symbol" });
-
-        const dummyKeypair = Keypair.random();
-        const dummyAccount = new Account(dummyKeypair.publicKey(), "-1");
-
-        const tx = new TransactionBuilder(dummyAccount, {
-          fee: "100",
-          networkPassphrase: Networks.TESTNET,
-        })
-          .addOperation(contract.call("get_root", scValSymbol))
-          .setTimeout(30)
-          .build();
-
-        const result = await server.simulateTransaction(tx);
-
-        if (!isMounted) return;
-
-        if (
-          SorobanRpc.Api.isSimulationSuccess(result) &&
-          result.result &&
-          result.result.retval
-        ) {
-          const scVal = result.result.retval;
-          if (scVal.switch().name === "scvBytes") {
-            const bytes = scVal.bytes();
-            const rootHex = Array.from(bytes)
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
-              
-            rootCache.set(batchDate as string, rootHex);
-            setRoot(rootHex);
-          } else {
-            setRoot(null);
-          }
-        } else {
-          setRoot(null);
-        }
+        setRoot(value);
         setIsLoading(false);
-      } catch (err: any) {
-        if (isMounted) {
-          console.error(`[useDailyRoot] Error fetching root for ${batchDate}:`, err);
-          setError(err.message || 'Failed to fetch daily root from Soroban RPC');
-          setIsLoading(false);
-        }
-      }
-    }
-
-    fetchRoot();
+      })
+      .catch((cause: unknown) => {
+        if (!active) return;
+        setRoot(null);
+        setError(cause instanceof Error ? cause.message : 'reading the anchored root failed');
+        setIsLoading(false);
+      });
 
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, [batchDate]);
 

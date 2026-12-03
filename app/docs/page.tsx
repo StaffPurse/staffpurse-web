@@ -61,10 +61,10 @@ export default function DocsPage() {
               on the Stellar blockchain — proving records have never been tampered with.
             </p>
             <div className="bg-surface-1 border border-zinc-800 rounded-lg p-4 text-sm">
-              <p className="font-medium text-zinc-200 mb-1">Drips Wave Program</p>
+              <p className="font-medium text-zinc-200 mb-1">Storage lifetime</p>
               <p className="text-zinc-400">
-                StaffPurse is built in alignment with the Drips Wave program, pushing boundaries
-                of Soroban smart contracts and seamless Web3 UX.
+                Anchored roots are bumped to the network maximum of about six months, on write
+                and on every read, so a batch stays verifiable while anyone keeps checking it.
               </p>
             </div>
           </section>
@@ -119,9 +119,10 @@ export default function DocsPage() {
             </p>
             <h3 className="text-base font-semibold mt-6 mb-3">Core Functions</h3>
             <ul className="text-zinc-400 text-sm space-y-2 list-disc pl-5">
-              <li><strong className="text-zinc-200">anchor_root(batch_date, root_hash)</strong> — admin-only write</li>
+              <li><strong className="text-zinc-200">anchor_root(batch_date, root)</strong> — admin-only write, one root per date</li>
               <li><strong className="text-zinc-200">get_root(batch_date)</strong> — public read for verification</li>
-              <li>WASM upgrade pathways for future features</li>
+              <li><strong className="text-zinc-200">set_admin(new_admin)</strong> — admin-only handover, so a lost key is recoverable</li>
+              <li><strong className="text-zinc-200">get_admin()</strong> — public read of the anchoring authority</li>
             </ul>
           </section>
 
@@ -163,7 +164,7 @@ export default function DocsPage() {
             </div>
             <h3 className="text-base font-semibold mt-6 mb-3">How Verification Works</h3>
             <p className="text-zinc-400 text-sm leading-relaxed">
-              The dashboard fetches records via REST API, queries the Soroban contract for the daily root,
+              The dashboard reads the record and its proof from Supabase, queries the Soroban contract for the daily root,
               and recomputes the root from the record hash and proof entirely in the browser.
               If it matches, a <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Verified</span> badge is shown.
             </p>

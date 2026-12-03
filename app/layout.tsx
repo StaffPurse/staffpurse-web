@@ -1,4 +1,5 @@
 import React from "react";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata = {
@@ -37,14 +38,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   --ly-scale: 0.97;
 }`}</style>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
-        <script defer src="/staffpurse-web/assets/backgrounds/backgrounds.js" />
       </head>
       <body>
         {children}
-        <script type="module" src="/staffpurse-web/assets/system.js" />
-        <script type="module" src="/staffpurse-web/assets/motion/motion.js" />
-        <script type="module" src="/staffpurse-web/assets/layout/layout.js" />
-        <script type="module" src="/staffpurse-web/assets/diagrams/mount.js" />
+        <Script src="/staffpurse-web/assets/backgrounds/backgrounds.js" strategy="afterInteractive" />
+        <Script src="/staffpurse-web/assets/system.js" strategy="afterInteractive" type="module" />
+        <Script src="/staffpurse-web/assets/motion/motion.js" strategy="afterInteractive" type="module" />
+        <Script src="/staffpurse-web/assets/layout/layout.js" strategy="afterInteractive" type="module" />
+        <Script src="/staffpurse-web/assets/diagrams/mount.js" strategy="afterInteractive" type="module" />
       </body>
     </html>
   );

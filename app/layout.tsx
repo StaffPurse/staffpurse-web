@@ -8,39 +8,43 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-neo-black text-neo-white">
-        {/* Header */}
-        <header className="sticky top-0 z-50 bg-neo-black/90 backdrop-blur-md border-b-4 border-neo-yellow">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-            <a href="/" className="flex items-center gap-2 group">
-              <div className="w-10 h-10 bg-neo-yellow border-3 border-neo-black flex items-center justify-center text-neo-black font-display text-lg shadow-neo-sm group-hover:shadow-neo group-hover:-translate-y-0.5 transition-all">
-                S
-              </div>
-              <span className="font-display text-xl tracking-tight text-neo-yellow">
-                STAFFPURSE
-              </span>
-            </a>
-            <nav className="flex items-center gap-2">
-              <a
-                href="/docs"
-                className="px-4 py-2 text-sm font-bold uppercase tracking-wider border-2 border-neo-yellow text-neo-yellow hover:bg-neo-yellow hover:text-neo-black transition-colors"
-              >
-                Docs
-              </a>
-              <a
-                href="https://github.com/StaffPurse"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 text-sm font-bold uppercase tracking-wider bg-neo-pink text-neo-black border-2 border-neo-black shadow-neo-sm hover:shadow-neo hover:-translate-y-0.5 transition-all"
-              >
-                GitHub ↗
-              </a>
-            </nav>
-          </div>
-        </header>
-
-        <main>{children}</main>
+    <html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="site-kind" content="software" />
+        <meta name="page-type" content="software" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="/assets/system.css" />
+        <link rel="stylesheet" href="/assets/ui/cards.css" />
+        <link rel="stylesheet" href="/assets/motion/motion.css" />
+        <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+        <link rel="stylesheet" href="/assets/layout/layout.css" />
+        <link rel="stylesheet" href="/assets/icons/icon.css" />
+        <style>{`:root {
+  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
+  --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
+  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
+  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}`}</style>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
+        <script src="/assets/backgrounds/backgrounds.js" />
+      </head>
+      <body>
+        {children}
+        <script type="module" src="/assets/system.js" />
+        <script type="module" src="/assets/motion/motion.js" />
+        <script type="module" src="/assets/layout/layout.js" />
+        <script type="module" src="/assets/diagrams/mount.js" />
       </body>
     </html>
   );

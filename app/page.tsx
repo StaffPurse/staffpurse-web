@@ -77,7 +77,7 @@ export default function HomePage() {
 
       <main id="top">
         {/* HERO - collage layout */}
-        <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
+        <section className="hero hero--collage" data-enter="true" aria-labelledby="hero-h">
           <div className="wrap">
             <div className="hero-text hero-collage">
               <div className="hero-copy span-5">

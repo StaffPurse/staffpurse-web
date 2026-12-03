@@ -58,7 +58,7 @@ export default function DocsPage() {
       </header>
 
       <main id="top">
-        <section className="hero hero--split" data-enter aria-labelledby="docs-h">
+        <section className="hero hero--split" data-enter="true" aria-labelledby="docs-h">
           <div className="wrap">
             <div className="hero-text hero-split">
               <div className="hero-copy span-5">

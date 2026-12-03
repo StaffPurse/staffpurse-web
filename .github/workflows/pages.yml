@@ -31,7 +31,16 @@ jobs:
           static_site_generator: next
       - name: Install dependencies
         run: npm ci
+      # NEXT_PUBLIC_* values are read at build time and baked into the static
+      # bundle. Without them the deployed dashboard has no Supabase URL and no
+      # contract id, so it can only report that it is unconfigured.
       - name: Build with Next.js
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_CONTRACT_ID: ${{ vars.NEXT_PUBLIC_CONTRACT_ID }}
+          NEXT_PUBLIC_STELLAR_RPC_URL: ${{ vars.NEXT_PUBLIC_STELLAR_RPC_URL }}
+          NEXT_PUBLIC_STELLAR_NETWORK: ${{ vars.NEXT_PUBLIC_STELLAR_NETWORK }}
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

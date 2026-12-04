@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { AuditFeed } from "../components/AuditFeed";
 import { FAQSection } from "../components/FAQSection";
 import { SpendRecordsTable } from "../components/SpendRecordsTable";
+import { getExplorerTxUrl } from "../utils/explorer";
 import {
   AnchorBatch,
   countAnchoredBatches,
@@ -118,7 +119,7 @@ export default function HomePage() {
                   </div>
                   {latest?.stellar_transaction_hash && (
                     <a
-                      href={`https://stellar.expert/explorer/testnet/tx/${latest.stellar_transaction_hash}`}
+                      href={getExplorerTxUrl(latest.stellar_transaction_hash)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn--secondary"

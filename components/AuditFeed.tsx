@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { AnchorBatch } from "../utils/supabase";
+import { getExplorerTxUrl } from "../utils/explorer";
 
 interface AuditFeedProps {
   batches: AnchorBatch[];
@@ -33,7 +34,7 @@ export const AuditFeed: React.FC<AuditFeedProps> = ({ batches }) => {
               </div>
               {batch.stellar_transaction_hash && (
                 <a
-                  href={`https://stellar.expert/explorer/testnet/tx/${batch.stellar_transaction_hash}`}
+                  href={getExplorerTxUrl(batch.stellar_transaction_hash)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link"

@@ -11,3 +11,12 @@
   --display-tracking-xl: -0.045em;
   --ly-scale: 0.97;
 }
+
+/* The layout's grid uses .start-N as a column line; Tailwind reads the same class
+   names as logical inset utilities (.start-7 = inset-inline-start: 1.75rem), which
+   shifts those grid children 28px sideways and pushes the hero visual off the grid.
+   The layout's own line wins here; the reset loads after the Tailwind bundle. */
+:is(.grid, .hero-text, .hero__grid, .hero-split, .hero-collage, .closing__links, .footer)
+  :is(.start-1, .start-2, .start-3, .start-4, .start-5, .start-6, .start-7, .start-8, .start-9, .start-10) {
+  inset-inline-start: auto;
+}

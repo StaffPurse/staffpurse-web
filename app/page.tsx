@@ -58,6 +58,7 @@ export default function HomePage() {
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top">
+            <img src="/staffpurse-web/favicon.svg" alt="" width={24} height={24} />
             StaffPurse
           </a>
           <nav className="nav__links" aria-label="Main">
@@ -77,9 +78,9 @@ export default function HomePage() {
 
       <main id="top">
         {/* HERO - collage layout */}
-        <section className="hero hero--collage" data-enter="true" aria-labelledby="hero-h">
+        <section className="hero hero--split" data-enter="true" aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text hero-collage">
+            <div className="hero-text grid hero-split">
               <div className="hero-copy span-5">
                 <h1 id="hero-h">Verifiable spend management for teams on Stellar.</h1>
                 <p className="t-lead">Every corporate expense is committed to a daily Merkle tree and anchored on the Stellar blockchain. Verify it yourself, without trusting anyone.</p>
@@ -94,8 +95,8 @@ export default function HomePage() {
                   <div><dt>Network</dt><dd>{NETWORK.toUpperCase()}</dd></div>
                 </dl>
               </div>
-              <div className="hero-visual">
-                <div className="panel" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "var(--s-6)" }}>
+              <div className="hero-visual span-6 start-7">
+                <div className="panel" style={{ display: "flex", height: "100%", flexDirection: "column", justifyContent: "center", padding: "var(--s-6)" }}>
                   <div style={{ background: "var(--p-surface)", borderRadius: "var(--r-md)", padding: "var(--s-5)", marginBottom: "var(--s-4)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--s-3)" }}>
                       <span className="t-label" style={{ color: "var(--p-muted)" }}>Latest batch</span>
@@ -259,7 +260,7 @@ export default function HomePage() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <a className="nav__logo" href="#top">StaffPurse</a>
+                <a className="nav__logo" href="#top"><img src="/staffpurse-web/favicon.svg" alt="" width={24} height={24} />StaffPurse</a>
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
               <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#audit">Audit</a></li></ul></div>

@@ -11,12 +11,17 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f7f9fa",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="m-enter" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid">
       <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="site-kind" content="software" />
         <meta name="page-type" content="software" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

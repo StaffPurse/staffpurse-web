@@ -41,6 +41,7 @@ export default function DocsPage() {
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
           <a className="nav__logo" href="#top">
+            <img src="/staffpurse-web/favicon.svg" alt="" width={24} height={24} />
             StaffPurse
           </a>
           <nav className="nav__links" aria-label="Main">
@@ -58,9 +59,10 @@ export default function DocsPage() {
       </header>
 
       <main id="top">
+        <a className="skip-link" href="#architecture">Skip to content</a>
         <section className="hero hero--split" data-enter="true" aria-labelledby="docs-h">
           <div className="wrap">
-            <div className="hero-text hero-split">
+            <div className="hero-text grid hero-split">
               <div className="hero-copy span-5">
                 <h1 id="docs-h">StaffPurse documentation.</h1>
                 <p className="t-lead">Verifiable spend management for Nigeria&apos;s informal micro-businesses. Three repositories, one mission: prove every expense with cryptography.</p>
@@ -69,10 +71,12 @@ export default function DocsPage() {
                   <a className="btn btn--secondary" href="#repos">Repositories</a>
                 </div>
               </div>
-              <div className="hero-visual frame frame--photo span-6 start-7" style={{ background: "var(--p-surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <div style={{ textAlign: "center", padding: "var(--s-6)" }}>
-                  <div style={{ fontSize: "var(--t-h2)", color: "var(--p-accent)", fontWeight: 500, marginBottom: "var(--s-3)" }}>3 repos</div>
-                  <div style={{ fontSize: "var(--t-body)", color: "var(--p-muted)" }}>App, web, contracts</div>
+              <div className="hero-visual span-6 start-7">
+                <div className="panel" style={{ display: "flex", height: "100%", alignItems: "center", justifyContent: "center", padding: "var(--s-6)" }}>
+                  <div style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: "var(--t-h2)", color: "var(--p-accent)", fontWeight: 500, marginBottom: "var(--s-3)" }}>3 repos</div>
+                    <div style={{ fontSize: "var(--t-body)", color: "var(--p-muted)" }}>App, web, contracts</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -152,7 +156,7 @@ export default function DocsPage() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <a className="nav__logo" href="#top">StaffPurse</a>
+                <a className="nav__logo" href="#top"><img src="/staffpurse-web/favicon.svg" alt="" width={24} height={24} />StaffPurse</a>
                 <p className="footer__lede">Verifiable spend management on Stellar.</p>
               </div>
               <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="/staffpurse-web/">Dashboard</a></li><li><a href="#architecture">Architecture</a></li></ul></div>

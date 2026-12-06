@@ -7,6 +7,7 @@
 
   <p>
     <img src="https://img.shields.io/github/actions/workflow/status/StaffPurse/staffpurse-web/ci.yml?branch=main" alt="CI Status" />
+    <a href="https://scorecard.dev/viewer/?uri=github.com/StaffPurse/staffpurse-web"><img src="https://api.scorecard.dev/projects/github.com/StaffPurse/staffpurse-web/badge" alt="OpenSSF Scorecard" /></a>
     <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" />
   </p>
 
